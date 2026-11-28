@@ -1,4 +1,4 @@
 window.INGNEX_CONFIG = {
   tiendaAbierta: true,
-  sheetsUrl: 'https://script.google.com/macros/s/AKfycbwEiDWHs28bEYLcypFnE502cn0e8Cj_UM80IP77OFVMBHcX5KahpMzgC024Z_ADjiSJ/exec'
+  sheetsUrl: 'https://script.google.com/macros/s/AKfycbxsghUUXx_WuiUpTSwGccHlZwIGn2S_5cxhbs4S6URBrVGUeHr8CeKfFl_nCzBN7Jyu/exec'
 };
