@@ -509,6 +509,15 @@ section { scroll-margin-top: 84px; }
 .aboutpg { position: fixed; inset: 0; z-index: 128; overflow-y: auto; background: radial-gradient(900px 500px at 100% 0%, rgba(0, 150, 214, .14), rgba(0, 150, 214, 0) 60%), radial-gradient(800px 500px at 0% 60%, rgba(124, 92, 255, .10), rgba(124, 92, 255, 0) 60%), #0B0F14; }
 .ab-eye { margin: 0; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ac); }
 .ab-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px; }
+.dl-wrap { max-width: 760px; margin: 0 auto; padding: clamp(32px, 6vw, 72px) clamp(18px, 4vw, 40px) clamp(48px, 7vw, 96px); box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; }
+.dl-h1 { margin: 0; font-family: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(34px, 5vw, 56px); line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance; }
+.dl-p { margin: 0; font-size: 16px; line-height: 1.6; color: #C9D5E2; }
+.dl-note { margin: 0; padding: 14px 16px; border-radius: 12px; border: 1px solid #1F3346; background: #0E1A26; font-size: 15px; line-height: 1.6; color: #C9D5E2; }
+.dl-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.dl-file { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid #1E2A38; background: #101720; }
+.dl-card { display: flex; flex-direction: column; gap: 12px; padding: 22px 24px; border-radius: 14px; border: 1px solid #1E2A38; border-top: 3px solid var(--c); background: #101720; }
+.dl-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.55; color: #E3EAF2; }
+@media (max-width: 560px) { .dl-file { flex-direction: column; align-items: stretch; } .dl-file .btn { width: 100%; } }
 .ab-card { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 14px; border: 1px solid #1E2A38; border-top: 3px solid var(--c); background: #101720; }
 .ab-card .ab-eye { color: var(--c); }
 .ab-txt { margin: 0; font-size: 16px; line-height: 1.65; color: #C9D5E2; }
