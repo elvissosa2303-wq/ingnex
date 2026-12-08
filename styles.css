@@ -509,6 +509,20 @@ section { scroll-margin-top: 84px; }
 .aboutpg { position: fixed; inset: 0; z-index: 128; overflow-y: auto; background: radial-gradient(900px 500px at 100% 0%, rgba(0, 150, 214, .14), rgba(0, 150, 214, 0) 60%), radial-gradient(800px 500px at 0% 60%, rgba(124, 92, 255, .10), rgba(124, 92, 255, 0) 60%), #0B0F14; }
 .ab-eye { margin: 0; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ac); }
 .ab-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px; }
+@media (max-width: 560px) { .sim-brand { display: none; } }
+.z-prog-info { flex: 1 1 260px; }
+.z-short { display: none; }
+@media (max-width: 560px) { .dl-file .z-prog-info { flex: 0 0 auto; } .z-long { display: none; } .z-short { display: inline; } .z-hbtns .btn { padding-left: 14px; padding-right: 14px; } }
+.z-h2 { margin: 0; font-family: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.1; padding-bottom: 10px; border-bottom: 1px solid #1E2A38; }
+.z-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+.z-video { display: flex; flex-direction: column; border-radius: 12px; border: 1px solid #1E2A38; background: #101720; overflow: hidden; }
+.z-thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: #0B0F14; cursor: pointer; }
+.z-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .85; transition: opacity .2s; }
+.z-thumb:hover img, .z-thumb:focus-visible img { opacity: 1; }
+.z-play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(0, 150, 214, .92); box-shadow: 0 6px 24px rgba(0, 0, 0, .45); }
+.z-play::after { content: ''; position: absolute; left: 26px; top: 20px; border-style: solid; border-width: 12px 0 12px 19px; border-color: transparent transparent transparent #fff; }
+.z-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.z-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .dl-wrap { max-width: 760px; margin: 0 auto; padding: clamp(32px, 6vw, 72px) clamp(18px, 4vw, 40px) clamp(48px, 7vw, 96px); box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; }
 .dl-h1 { margin: 0; font-family: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(34px, 5vw, 56px); line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance; }
 .dl-p { margin: 0; font-size: 16px; line-height: 1.6; color: #C9D5E2; }
