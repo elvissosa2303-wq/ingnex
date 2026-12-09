@@ -2391,12 +2391,17 @@ class Component extends DCLogic {
     const key = self.db().settings.adminKey;
     if (!key) { self.setState({ adGateErr: '', adGateBusy: false }); return; }
     self.setState({ adGateBusy: true, adGateErr: '' });
-    self.callSheet({ tipo: 'admin', accion: 'ajustesLeer', clave: key })
-      .then(function (r) {
-        if (r && r.ok) { self.setState({ adUnlocked: true, adGateBusy: false }); self._adminLoad(); }
-        else self.setState({ adGateBusy: false });
-      })
-      .catch(function () { self.setState({ adGateBusy: false, adGateErr: 'No se pudo conectar. Intenta de nuevo.' }); });
+    self.loadPanel(key, function (motivo) {
+      if (motivo === 'clave') { self.setState({ adGateBusy: false }); return; }
+      if (motivo === 'red') { self.setState({ adGateBusy: false, adGateErr: 'No se pudo conectar. Intenta de nuevo.' }); return; }
+      // Apps Script anterior (sin la acción «panel»): forma antigua.
+      self.callSheet({ tipo: 'admin', accion: 'ajustesLeer', clave: key })
+        .then(function (r) {
+          if (r && r.ok) { self.setState({ adUnlocked: true, adGateBusy: false }); self._adminLoadOld(); }
+          else self.setState({ adGateBusy: false });
+        })
+        .catch(function () { self.setState({ adGateBusy: false, adGateErr: 'No se pudo conectar. Intenta de nuevo.' }); });
+    });
   }
 
   adminUnlock() {
@@ -2404,18 +2409,46 @@ class Component extends DCLogic {
     const key = self.val('ix-ad-gate');
     if (!key) { self.setState({ adGateErr: 'Escribe la clave.' }); return; }
     self.setState({ adGateBusy: true, adGateErr: '' });
-    self.callSheet({ tipo: 'admin', accion: 'ajustesLeer', clave: key })
+    const ok = function () {
+      self.dbSet(function (d) { d.settings.adminKey = key; });
+      self.setVal('ix-ad-gate', '');
+    };
+    self.loadPanel(key, function (motivo) {
+      if (motivo === 'clave') { setTimeout(function () { self.setState({ adGateBusy: false, adGateErr: 'Clave incorrecta.' }); }, 1200); return; }
+      if (motivo === 'red') { self.setState({ adGateBusy: false, adGateErr: 'No se pudo conectar. Intenta de nuevo.' }); return; }
+      self.callSheet({ tipo: 'admin', accion: 'ajustesLeer', clave: key })
+        .then(function (r) {
+          if (r && r.ok) { ok(); self.setState({ adUnlocked: true, adGateBusy: false, adGateErr: '' }); self._adminLoadOld(); }
+          else setTimeout(function () { self.setState({ adGateBusy: false, adGateErr: 'Clave incorrecta.' }); }, 1200);
+        })
+        .catch(function () { self.setState({ adGateBusy: false, adGateErr: 'No se pudo conectar. Intenta de nuevo.' }); });
+    }, ok);
+  }
+
+  // Todo el panel en UNA sola llamada a la hoja (antes eran 7 seguidas).
+  // falla('clave' | 'red' | 'antiguo'): qué hacer si no se pudo. alEntrar: se ejecuta antes de mostrar el panel.
+  loadPanel(key, falla, alEntrar) {
+    const self = this;
+    const dias = self.st().mDays === undefined ? 30 : self.st().mDays;
+    self.callSheet({ tipo: 'admin', accion: 'panel', clave: key, dias: dias })
       .then(function (r) {
-        if (r && r.ok) {
-          self.dbSet(function (d) { d.settings.adminKey = key; });
-          self.setVal('ix-ad-gate', '');
-          self.setState({ adUnlocked: true, adGateBusy: false, adGateErr: '' });
-          self._adminLoad();
-        } else {
-          setTimeout(function () { self.setState({ adGateBusy: false, adGateErr: 'Clave incorrecta.' }); }, 1200);
+        if (r && r.ok && r.pedidos) {
+          if (alEntrar) alEntrar();
+          self.setState({
+            adUnlocked: true, adGateBusy: false, adGateErr: '',
+            oRemote: r.pedidos || [], oLoading: false, oErr: '',
+            adAj: r.ajustes || null, adVend: r.vendedores || [], adRv: r.resenas || [],
+            adUp: r.actualizaciones || [], adUpDirs: r.carpetas || {},
+            mRemote: r.metricas ? Object.assign({ ok: true }, r.metricas) : self.st().mRemote, mLoading: false, mErr: ''
+          });
+          if (r.ajustes) self.fillAjustes(r.ajustes);
+          if (!r.metricas) self.loadRemoteMetrics(dias);
+          return;
         }
+        if (r && /clave/i.test(String(r.error || ''))) { falla('clave'); return; }
+        falla('antiguo');
       })
-      .catch(function () { self.setState({ adGateBusy: false, adGateErr: 'No se pudo conectar. Intenta de nuevo.' }); });
+      .catch(function () { falla('red'); });
   }
 
   adminLock() {
@@ -2426,12 +2459,31 @@ class Component extends DCLogic {
     self.say('Sesión cerrada en este navegador.');
   }
 
-  _adminLoad() {
+  _adminFields() {
     const self = this;
     setTimeout(function () {
       self.setVal('ix-ad-credit', self.db().settings.creditPerSale || '');
       self.setVal('ix-ad-url', self.db().settings.storeUrl || '');
       self.setVal('ix-ad-key', self.db().settings.adminKey || '');
+    }, 40);
+  }
+
+  _adminLoad() {
+    const self = this;
+    self._adminFields();
+    const key = self.db().settings.adminKey;
+    if (!self.props.sheetsUrl || !key) { self._adminLoadOld(); return; }
+    self.setState({ oLoading: true, mLoading: true });
+    self.loadPanel(key, function (motivo) {
+      if (motivo === 'clave') { self.setState({ oLoading: false, mLoading: false, adUnlocked: false, adGateErr: 'Tu clave cambió. Escríbela de nuevo.' }); return; }
+      self._adminLoadOld();
+    });
+  }
+
+  _adminLoadOld() {
+    const self = this;
+    self._adminFields();
+    setTimeout(function () {
       self.loadRemoteMetrics(self.st().mDays === undefined ? 30 : self.st().mDays);
       self.loadRemoteOrders();
       if (self.props.sheetsUrl) { self.loadAjustes(); self.loadVend(); self.loadReviewsAdmin(true); self.loadUpdatesAdmin(true); }
