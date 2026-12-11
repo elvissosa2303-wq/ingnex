@@ -649,3 +649,16 @@ section { scroll-margin-top: 84px; }
 }
 @media (max-width: 720px) { .gx-hero::before { bottom: -88%; box-shadow: 0 -2px 0 rgba(120, 206, 255, .35), 0 -12px 30px rgba(0, 150, 214, .26); } .gx-hero::after { display: none; } .gx-hero .galaxy::after { animation: none; will-change: auto; opacity: .8; } }
 @media (prefers-reduced-motion: reduce) { .galaxy::before, .galaxy::after, .gx-hero::after { animation: none !important; } .gx-hero::after { display: none; } }
+
+/* --- tarjetas de carga --- */
+.skel { position: relative; overflow: hidden; border-radius: 5px; background: #16202C; }
+.skel::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); will-change: transform;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(120, 206, 255, .07) 50%, rgba(255, 255, 255, 0) 100%);
+  animation: skel 1.4s ease-in-out infinite; }
+@keyframes skel { to { transform: translateX(100%); } }
+.skel-card { border-radius: 12px; pointer-events: none; }
+.pcard.skel-card:hover { transform: none; border-color: #1E2A38; box-shadow: none; }
+@media (min-width: 900px) { .skel-card { min-height: 580px; } }
+.skel-media { aspect-ratio: 4 / 3; border-radius: 0; border-bottom: 1px solid #1E2A38; background: #0E151E; }
+.skel-chip { display: inline-block; width: 150px; height: 38px; border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) { .skel::after { animation: none; display: none; } }
