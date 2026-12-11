@@ -661,4 +661,15 @@ section { scroll-margin-top: 84px; }
 @media (min-width: 900px) { .skel-card { min-height: 580px; } }
 .skel-media { aspect-ratio: 4 / 3; border-radius: 0; border-bottom: 1px solid #1E2A38; background: #0E151E; }
 .skel-chip { display: inline-block; width: 150px; height: 38px; border-radius: 999px; }
+/* textos largos sin espacios (rutas de archivos) dentro de tarjetas */
+.stepcard > span:last-child, .dl-steps li, .dl-p { min-width: 0; overflow-wrap: anywhere; }
+/* programas relacionados: imagen a la izquierda; nombre, código y precio en la columna de texto (sin montarse) */
+.relcard { display: grid !important; grid-template-columns: 84px minmax(0, 1fr); column-gap: 14px; row-gap: 6px; align-items: center !important; }
+.relcard > .relimg { grid-row: 1 / span 2; align-self: center; }
+.relcard > span { grid-column: 2; min-width: 0; }
+.relcard > span:last-child { justify-self: start; font-weight: 500; color: #F5F7FA; }
+.relcard:not(:has(.relimg)) { grid-template-columns: minmax(0, 1fr); }
+.relcard:not(:has(.relimg)) > span { grid-column: 1; }
+.relcard strong { font-size: clamp(19px, 4.6vw, 22px) !important; overflow-wrap: break-word; hyphens: auto; }
+.relcard .catchip { max-width: 100%; white-space: normal; line-height: 1.3; }
 @media (prefers-reduced-motion: reduce) { .skel::after { animation: none; display: none; } }
